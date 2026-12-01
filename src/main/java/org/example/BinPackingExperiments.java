@@ -94,7 +94,7 @@ public class BinPackingExperiments {
         System.out.printf("Najlepszy (Max):   %.0f cm3 (%.2f%% wypełnienia) %n", max, maxPercent);
         System.out.printf("Średni (Mean):     %.0f cm3 (%.2f%% wypełnienia) %n", mean, meanPercent);
         System.out.printf("Najgorszy (Min):   %.0f cm3 (%.2f%% wypełnienia)%n", min, minPercent);
-        System.out.printf("Odchylenie std.:   %.2f%n ", stdDev);
+        System.out.printf("Odchylenie std.:   %.2f cm3 %n ", stdDev);
         System.out.printf("Średni czas 1 ur.: %.2f s%n%n", (elapsedMs / 1000.0) / RUNS);
 
         // Zapis danych do wykresu zbieżności (CSV dla Excela)
