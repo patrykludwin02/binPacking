@@ -32,6 +32,7 @@ public class BinPackingExperiments {
         double[] bestResults = new double[RUNS];
         double[] avgBestPerGen = new double[GENERATIONS];
         double[] avgMeanPerGen = new double[GENERATIONS];
+        double[] avgWorstPerGen = new double[GENERATIONS];
 
         long startTime = System.currentTimeMillis();
 
@@ -60,7 +61,12 @@ public class BinPackingExperiments {
                                     .mapToDouble(Phenotype::fitness)
                                     .average()
                                     .orElse(0.0);
+                            double genWorst = res.population().stream()
+                                    .mapToDouble(Phenotype::fitness)
+                                    .min()
+                                    .orElse(0.0);
                             avgMeanPerGen[gen] += genMean;
+                            avgWorstPerGen[gen] += genWorst;
                         }
                     })
                     .collect(EvolutionResult.toBestPhenotype());
@@ -82,28 +88,30 @@ public class BinPackingExperiments {
 
         double maxPercent = (max / TRUCK.volume()) * 100.0;
         double meanPercent = (mean / TRUCK.volume()) * 100.0;
+        double minPercent = (min / TRUCK.volume()) * 100.0;
 
         System.out.println("=== " + name + " ===");
-        System.out.printf("Najlepszy (Max):   %.0f (%.2f%% wypełnienia)%n", max, maxPercent);
-        System.out.printf("Średni (Mean):     %.0f (%.2f%% wypełnienia)%n", mean, meanPercent);
-        System.out.printf("Najgorszy (Min):   %.0f%n", min);
-        System.out.printf("Odchylenie std.:   %.2f%n", stdDev);
+        System.out.printf("Najlepszy (Max):   %.0f cm3 (%.2f%% wypełnienia) %n", max, maxPercent);
+        System.out.printf("Średni (Mean):     %.0f cm3 (%.2f%% wypełnienia) %n", mean, meanPercent);
+        System.out.printf("Najgorszy (Min):   %.0f cm3 (%.2f%% wypełnienia)%n", min, minPercent);
+        System.out.printf("Odchylenie std.:   %.2f%n ", stdDev);
         System.out.printf("Średni czas 1 ur.: %.2f s%n%n", (elapsedMs / 1000.0) / RUNS);
 
         // Zapis danych do wykresu zbieżności (CSV dla Excela)
         if (saveCsv) {
-            saveConvergenceToCsv("zbieznosc.csv", avgBestPerGen, avgMeanPerGen);
+            saveConvergenceToCsv("zbieznosc.csv", avgBestPerGen, avgMeanPerGen, avgWorstPerGen);
         }
     }
 
-    private static void saveConvergenceToCsv(String filename, double[] sumBest, double[] sumMean) {
+    private static void saveConvergenceToCsv(String filename, double[] sumBest, double[] sumMean, double[] sumWorst) {
         try (PrintWriter pw = new PrintWriter(new FileWriter(filename))) {
-            pw.println("Pokolenie;Najlepszy_Fitness;Sredni_Fitness;Wypelnienie_Procent");
+            pw.println("Pokolenie;Najlepszy_Fitness;Sredni_Fitness;Najgorszy_Fitness;Wypelnienie_Procent");
             for (int g = 0; g < GENERATIONS; g++) {
                 double bestAvg = sumBest[g] / RUNS;
                 double meanAvg = sumMean[g] / RUNS;
+                double worstAvg = sumWorst[g] / RUNS;
                 double percent = (bestAvg / TRUCK.volume()) * 100.0;
-                pw.printf(Locale.forLanguageTag("pl-PL"), "%d;%.2f;%.2f;%.2f%n", g + 1, bestAvg, meanAvg, percent);
+                pw.printf(Locale.forLanguageTag("pl-PL"), "%d;%.2f;%.2f;%.2f;%.2f%n", g + 1, bestAvg, meanAvg, worstAvg, percent);
             }
             System.out.println("-> Zapisano dane do wykresu w pliku: " + filename + "\n");
         } catch (IOException e) {
