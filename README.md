@@ -226,10 +226,7 @@ Testowane warianty różniły się liczebnością populacji oraz szansą na muta
 
 Pierwszy wykres pokazuje uśredniony przebieg ewolucji z 10 uruchomień dla konfiguracji bazowej na przestrzeni 500 pokoleń. Na wykresie widać wyraźny podział na dwa etapy: 
 
-
-
-<!-- Start of picture text -->
-84 Przebieg ewolucji (zbliżenie na najlepszy i średni wynik)<br>82<br>80<br>78<br>76<br>Wypetnienie auta [%] Najlepszy osobnik<br>74 Średni w populacji (wygładzony)<br>Koniec fazy szybkiego wzrostu (~30 pokolenie)<br>72<br>Pełny rozrzut populacji (wraz z najgorszym osobnikiem)<br>80.0<br>77.5<br>75.0<br>72.5<br>70.0<br>67.5<br>65.0<br>Wypelnienie auta [%] Najlepszy osobnik<br>62.5 Średni w populacji (wygładzony)<br>60.0 Najgorszy w populacji (wygładzony)<br>100 200 300 400 500<br>Pokolenie<br><!-- End of picture text -->
+![Wykres zbieżności algorytmu](images/wykres1_zbieznosc.png)
 
 **1. Faza szybkiego wzrostu** 
 
@@ -247,8 +244,7 @@ Na dolnym panelu wykresu widać pełny rozrzut populacji wraz z najgorszym osobn
 
 
 
-<!-- Start of picture text -->
-84 Porównanie wariantów algorytmu (średnia ± odchylenie std. z 10 prób)<br>83 80.77% 81.16%<br>(±1.19%) (±0.84%)<br>82<br>79.34%<br>(±1.43%)<br>81<br>80<br>79<br>78<br>Średnie wypelnienie auta [%]77<br>76<br>75<br>Konfiguracja bazowa Wyższa mutacja Mniejsza populacja<br>(Pop=100, Mut=0.05) (Pop=100, Mut=0.20) (Pop=30, Mut=0.05)<br><!-- End of picture text -->
+![Wykres zbieżności algorytmu](images/wykres2_porownanie.png)
 
 |Wariant algorytmu|Średnie<br>wypełnienie [%]|Średnia objętość<br>[cm3]|Odchylenie<br>standardowe [%]|
 |---|---|---|---|
