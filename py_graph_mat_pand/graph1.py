@@ -11,7 +11,6 @@ best_pct = (df["Najlepszy_Fitness"] / MAX_OBJETOSC) * 100
 mean_pct = (df["Sredni_Fitness"] / MAX_OBJETOSC) * 100
 worst_pct = (df["Najgorszy_Fitness"] / MAX_OBJETOSC) * 100
 
-# Wygładzenie poszarpanych linii (średnia z 10 pokoleń)
 mean_smooth = mean_pct.rolling(10, min_periods=1).mean()
 worst_smooth = worst_pct.rolling(10, min_periods=1).mean()
 
